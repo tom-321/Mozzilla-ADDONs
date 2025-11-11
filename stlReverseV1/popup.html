@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>STL Reverse</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>STL Reverse</h1>
+      <p class="subtitle">Erzeuge parametrische Beschreibungen aus Dreiecksmeshes (.stl)</p>
+      <p class="subtitle note">Die Erweiterung öffnet sich bewusst in einem eigenen Tab, damit Datei-Dialoge nicht unterbrochen werden.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="status-stack">
+      <p id="status-banner" class="status-banner status--idle" role="status" aria-live="polite">
+        Bereit für STL-Upload.
+      </p>
+      <div class="progress-group" aria-live="polite">
+        <div class="progress-label">
+          <span id="progress-text">Fortschritt: 0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+      <div class="detail-control">
+        <label for="detail-level">
+          Detailgrad der Projektionen
+          <span id="detail-value">70%</span>
+        </label>
+        <input id="detail-level" type="range" min="30" max="95" value="70" step="5" />
+        <p class="hint micro" id="detail-hint">
+          Automatisch erkennt die Analyse planare Flächen & Bohrungen. Mit dem Regler kannst du zusätzliche
+          Konturen freischalten.
+        </p>
+      </div>
+    </div>
+    <section class="uploader" id="drop-zone">
+      <p><strong>Datei hier ablegen</strong> oder eine STL auswählen.</p>
+      <input id="file-input" type="file" accept=".stl,model/stl" />
+      <p class="hint">ASCII und binäre STL-Dateien werden unterstützt. Die Verarbeitung erfolgt rein lokal.</p>
+    </section>
+
+    <section class="stats" aria-live="polite">
+      <h2>Geometrie</h2>
+      <dl>
+        <div>
+          <dt>Breite (X)</dt>
+          <dd id="width">–</dd>
+        </div>
+        <div>
+          <dt>Tiefe (Y)</dt>
+          <dd id="depth">–</dd>
+        </div>
+        <div>
+          <dt>Höhe (Z)</dt>
+          <dd id="height">–</dd>
+        </div>
+        <div>
+          <dt>Dreiecke</dt>
+          <dd id="faces">–</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Orthoprojektionen</h2>
+      <div class="canvas-grid">
+        <figure>
+          <figcaption>XY</figcaption>
+          <canvas id="canvas-xy" width="220" height="220"></canvas>
+        </figure>
+        <figure>
+          <figcaption>YZ</figcaption>
+          <canvas id="canvas-yz" width="220" height="220"></canvas>
+        </figure>
+        <figure>
+          <figcaption>ZX</figcaption>
+          <canvas id="canvas-zx" width="220" height="220"></canvas>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Parametrische Flächen</h2>
+      <div class="table-scroll">
+        <table id="plane-table">
+          <thead>
+            <tr>
+              <th>Orientierung</th>
+              <th>Versatz</th>
+              <th>Fläche</th>
+              <th>Spannweite</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Zylindrische Features</h2>
+      <div class="table-scroll">
+        <table id="cylinder-table">
+          <thead>
+            <tr>
+              <th>Achse</th>
+              <th>Radius</th>
+              <th>Länge</th>
+              <th>Zentrum</th>
+              <th>Fläche</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint">Heuristische Erkennung für entlang der Hauptachsen ausgerichtete Rundungen oder Bohrungen.</p>
+    </section>
+
+    <section class="export">
+      <h2>Parametrische Beschreibung</h2>
+      <textarea id="param-output" readonly></textarea>
+      <div class="export-actions">
+        <button id="download-dxf" type="button" disabled>DXF exportieren</button>
+        <button id="download-step" type="button" disabled>STEP Skizze (Step 1)</button>
+        <button id="download-step-solid" type="button" disabled>STEP Volumen (Step 2)</button>
+        <button id="download-json" type="button" disabled>JSON exportieren</button>
+        <button id="copy-json" type="button" disabled>Kopieren</button>
+      </div>
+    </section>
+
+    <section class="info">
+      <h2>Hinten dran</h2>
+      <ul>
+        <li>Rumpf des STL wird normalisiert und in drei Ansichten projiziert.</li>
+        <li>Planare Flächen werden heuristisch geclustert und mit Maßangaben versehen.</li>
+        <li>Die resultierende JSON-Beschreibung kann als Ausgangspunkt für CAD-Skizzen dienen.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
